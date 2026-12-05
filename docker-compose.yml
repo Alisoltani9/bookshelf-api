@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      -  POSTGRES_DB=${LIBRARY_DB}
+      -  POSTGRES_USER=${LIBRARY_USER}
+      -  POSTGRES_PASSWORD=${LIBRARY_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      -  library_data:/var/lib/postgresql/data
+
+volumes:
+  library_data:
