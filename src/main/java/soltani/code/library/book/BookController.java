@@ -1,5 +1,6 @@
 package soltani.code.library.book;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -32,14 +33,14 @@ public class BookController {
 
     // Add a Book
     @PostMapping
-    public Book addBook(@RequestBody Book book)
+    public Book addBook(@Valid @RequestBody Book book)
     {
         return bookRepository.save(book);
     }
 
     // Update a Book
     @PutMapping("/{id}")
-    public Book updateBook(@PathVariable Long id, @RequestBody Book updated)
+    public Book updateBook(@PathVariable Long id,@Valid @RequestBody Book updated)
     {
         Book existing = bookRepository.findById(id).orElseThrow(
                 () -> new ResponseStatusException(HttpStatus.NOT_FOUND)
