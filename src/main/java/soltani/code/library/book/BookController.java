@@ -2,6 +2,8 @@ package soltani.code.library.book;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,9 +18,9 @@ public class BookController {
 
     // Get All Books
     @GetMapping
-    public List<Book> getAll()
+    public Page<Book> getAll(@RequestParam(defaultValue = "") String title, Pageable pageable)
     {
-       return bookService.getAll();
+        return bookService.search(title, pageable);
     }
 
     // Get Book By ID
